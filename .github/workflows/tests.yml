@@ -1,0 +1,25 @@
+# Runs the checks on every pull request and on main.
+# The "Protect main" rule (.github/rulesets/protect-main.json) only lets a pull request
+# into main when this "tests" job has passed.
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Check code style
+        run: npx eslint .
+      - name: Run tests
+        run: npm test
