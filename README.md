@@ -1,0 +1,264 @@
+# My Express App 🚀
+
+A tiny website you can run on your own computer and change however you like.
+It starts as a "Hello, World!" example that remembers names in a small database (SQLite),
+and you turn it into **your own idea** with the help of Claude Code.
+
+Built with [Node.js](https://nodejs.org/) and [Express](https://expressjs.com/). The database is reached through
+[Prisma](https://www.prisma.io/), so the team can move from SQLite to MongoDB later without rewriting the app.
+
+🇧🇬 [Прочети на български](README.bg.md)
+
+## 1. Open a terminal
+
+- **Windows:** press the Windows key, type `PowerShell`, press Enter.
+- **Mac:** press `Cmd + Space`, type `Terminal`, press Enter.
+- **Linux:** press `Ctrl + Alt + T`.
+
+## 2. Install Node.js (one time only)
+
+Node.js runs JavaScript on your computer. It comes with `npm`, which installs everything else the project needs.
+
+**Windows:** in PowerShell run:
+```powershell
+winget install OpenJS.NodeJS.LTS
+```
+(No `winget`? Download the **LTS** installer from [nodejs.org/en/download](https://nodejs.org/en/download) and click *Next* on every screen.)
+
+**Mac:** download the **LTS** installer (`.pkg`) from [nodejs.org/en/download](https://nodejs.org/en/download) and run it.
+(Using Homebrew? `brew install node` also works.)
+
+**Linux:** open [nodejs.org/en/download](https://nodejs.org/en/download), pick *Linux* and copy the commands it shows.
+
+Now **close the terminal and open a new one**, then check that it worked:
+```bash
+node --version
+npm --version
+```
+You should see something like `v24.x.x` (anything from `v20.12` up is fine) and `11.x.x`.
+
+## 3. Get the project
+
+You need **Git**: it downloads the project and shares your work with the team.
+
+- **Windows:** install **Git for Windows** from [git-scm.com/downloads/win](https://git-scm.com/downloads/win).
+  Run the installer and click *Next* on every screen (keep the defaults). Claude Code needs it too.
+- **Mac:** run `git --version`. If it offers to install the developer tools, click *Install*.
+- **Linux:** check with `git --version` (install the `git` package if it is missing).
+
+**One teammate** makes the team's own copy on GitHub (you need a free [GitHub](https://github.com/) account):
+
+1. On this project's GitHub page click the green **Use this template** button, then **Create a new repository**.
+2. Give it a name (for example `our-recipe-app`) and click **Create repository**.
+3. Add the teammates: **Settings → Collaborators → Add people**.
+
+**Everyone** then copies the team's repository to their computer. On its GitHub page click the green **Code**
+button, copy the address, and run in the terminal:
+```bash
+git clone <address>
+cd <repository-name>
+```
+(Use the real name of your repository. Don't use **Download ZIP**: without Git, `/save` and `/sync` can't share your work.)
+
+## 4. Run it
+
+```bash
+npm install
+npm run db:init
+npm run dev
+```
+
+- `npm install` downloads Express, Prisma and the other tools into `node_modules/` and creates your settings file `.env`.
+  The first time it takes a minute. Run it again whenever a teammate adds something new.
+- `npm run db:init` creates the database (you only need it once).
+- `npm run dev` starts the app. It restarts by itself every time you save a file.
+
+Now open **http://localhost:8000** in your browser. 🎉
+
+To stop the app, go to the terminal and press `Ctrl + C`.
+
+## 5. Build your own idea with Claude Code
+
+[Claude Code](https://code.claude.com/docs/en/overview) is an AI helper that writes the app with you.
+You don't need a Claude account: your mentor gives you a key (see below). (Full official guide: [Terminal guide for new users](https://code.claude.com/docs/en/terminal-guide).)
+
+### Install Claude Code (one time only)
+
+**Windows:** you need Git for Windows (step 3).
+Then open **PowerShell** (`Win + X`, then *Windows PowerShell*; the line must start with `PS`) and run:
+```powershell
+irm https://claude.ai/install.ps1 | iex
+```
+
+**Mac and Linux:** in the terminal run:
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+It shows no progress while it downloads, so wait until you see **"Claude Code successfully installed!"**.
+Then **close the terminal and open a new one** and check:
+```bash
+claude --version
+```
+
+### Add your key (one time only)
+
+This project talks to the AI through **OpenRouter**. Your mentor gives you a key: a secret password that starts
+with `sk-or-`. In the project's `.claude` folder (next to `settings.json`) create a new file called
+`settings.local.json` with this content, and paste your key between the quotes:
+
+```json
+{
+  "env": {
+    "ANTHROPIC_AUTH_TOKEN": "sk-or-v1-paste-your-key-here"
+  }
+}
+```
+
+This file stays on your computer only: it is in `.gitignore`, so `/save` never shares it.
+Never paste the key anywhere else (not in code, chats or screenshots).
+
+### Start it
+
+Go into the project folder (step 3) and run:
+
+```bash
+claude
+```
+
+Type `/status` to check that it uses OpenRouter.
+
+**First start asks for a theme and a "login method"?** That first screen does not read the key from the file yet.
+Don't pick a login method. Press `Ctrl + C` and start it once with the key typed in the terminal:
+
+- **Mac / Linux:** `ANTHROPIC_AUTH_TOKEN="sk-or-v1-your-key" claude`
+- **Windows (PowerShell):** `$env:ANTHROPIC_AUTH_TOKEN="sk-or-v1-your-key"; claude`
+
+After that, plain `claude` works.
+
+A few things to know: you can't click in the terminal (use the arrow keys); `Esc` stops Claude if it is busy;
+`/help` shows the commands; type `exit` to leave.
+
+The first time, it will **interview you** about your idea, in Bulgarian or English, as you prefer.
+You don't need to know anything technical: just describe what you want to make.
+At the end it writes your idea and a step-by-step plan into a file called `PROJECT.md`.
+
+Then type `/next`. It builds your app one small step at a time and checks that it works.
+Open **http://localhost:8000** (step 4) to see each change. Want to change the idea later? Type `/new-project`.
+
+> Tip: keep the app running (`npm run dev`) in one terminal window and Claude in a second one.
+
+### Team roles
+
+Each teammate picks a role. Claude asks which one you have and focuses on that part of the project:
+
+| Role | Does | Starts with |
+|------|------|-------------|
+| Product owner | Defines the idea and the plan (`PROJECT.md`) | the interview above (`/new-project`) |
+| Designer / frontend | Colours, fonts, animations, JavaScript | `/new-design` |
+| Backend developer | Data, logic and tests | the build plan in `PROJECT.md` |
+
+### Handy commands
+
+| Type | What happens |
+|------|--------------|
+| `/next` | Builds the next item of your plan and tells you where to look |
+| `/add-feature` | You have a new idea? A short chat adds it to the plan |
+| `/save` | Checks your work, saves it and shares it with the team |
+| `/sync` | Brings in your teammates' work (do this before you start) |
+| `/new-design` | The design interview (see below) |
+
+Claude also tidies your code and runs the tests automatically, and it won't say "done" while the tests fail.
+To fill the app with sample content, run `npm run db:seed` (after `db:init`).
+To look at what is saved in the database, run `npm run db:studio` (it opens in your browser).
+
+### Make it beautiful: the design interview
+
+The designer types `/new-design`. Claude asks, in Bulgarian or English, how the app should feel: mood, colours,
+letters, shapes, movement and layout. It offers ready-made options to choose from, then writes `DESIGN.md`
+and sets the colours and fonts in the CSS.
+
+Then start the app and refresh the browser: you see the new colours and fonts right away. Tell Claude what to change
+("more colour", "less movement") and repeat until you like it.
+
+**Optional, for the designer:** let Claude look at the page itself in a real browser:
+```bash
+claude mcp add playwright -- npx @playwright/mcp@latest
+```
+
+> Changing what the app remembers (new kind of information) resets the database. Claude will tell you before it does
+> and ask you to run `npm run db:init` yourself (you can type `! npm run db:init` right inside Claude).
+
+## 6. Change something yourself
+
+Open the project folder in an editor (for example [VS Code](https://code.visualstudio.com/)).
+Edit `src/views/hello/index.njk`, save the file, and refresh the browser. The page changes right away.
+
+| File | What it does |
+|------|--------------|
+| `src/server.js` | Starts the app on port 8000 |
+| `src/app.js` | Creates and configures the app (`createApp`) |
+| `src/controllers/` | The pages (routes): receive a request, return a page |
+| `src/models/` | Reading and saving data (all database code lives here) |
+| `src/db.js` | The connection to the database (Prisma) |
+| `prisma/schema.prisma` | The shape of the database: which things the app remembers |
+| `src/seed.js` | Sample content for the database (`npm run db:seed`) |
+| `src/views/` | What the pages look like (HTML with [Nunjucks](https://mozilla.github.io/nunjucks/templating.html)) |
+| `src/public/css/style.css` | Colors, fonts and layout (CSS). The design variables are at the top |
+| `src/public/js/` | JavaScript that runs in the browser: animations and interactions |
+| `tests/` | Automatic checks (run with `npm test`) |
+| `package.json` | The project's tools and the `npm run ...` commands |
+| `.env` | Your local settings (database address, port). Never shared, created by `npm install` |
+| `PROJECT.md` | Your idea and build plan (created by the interview) |
+| `DESIGN.md` | How the app should look (created by the design interview) |
+| `CLAUDE.md` | Instructions that tell Claude how this project is organized |
+| `.claude/rules/` | Short rules Claude follows for each part (pages, database, HTML, tests) |
+| `.claude/skills/` | The commands: `new-project`, `new-design`, `next`, `add-feature`, `save`, `sync` |
+| `.claude/hooks/` | Automatic tidy-up after edits and the "tests must pass" check |
+| `prisma/dev.sqlite` | The database itself (created by `db:init`) |
+
+To start over with an empty database, run `npm run db:init` again.
+
+## Switching to MongoDB (for mentors and backend developers)
+
+All database code goes through Prisma in `src/models/`, so controllers, views and tests stay the same. You need a
+MongoDB database that runs as a *replica set*: a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster works out
+of the box.
+
+1. In `prisma/schema.prisma` set `provider = "mongodb"` and change every id to a MongoDB id:
+   ```prisma
+   model Message {
+     id        String   @id @default(auto()) @map("_id") @db.ObjectId
+     name      String
+     createdAt DateTime @default(now())
+   }
+   ```
+   Fields that point to another model become `authorId String @db.ObjectId`.
+2. In `.env` set your connection string (with a database name at the end) and a separate, empty database for tests:
+   ```bash
+   DATABASE_URL="mongodb+srv://USER:PASSWORD@CLUSTER.mongodb.net/myapp"
+   TEST_DATABASE_URL="mongodb+srv://USER:PASSWORD@CLUSTER.mongodb.net/myapp-test"
+   ```
+3. In `package.json` change the `test` script to `node --test --test-concurrency=1` (the test files now share one database).
+4. Run `npm install`, `npm run db:init` and `npm run db:seed`.
+5. Ids are now text, not numbers: in controllers, pass ids from the URL as they are (remove any `Number(...)`).
+
+## Something went wrong?
+
+| Problem | Fix |
+|---------|-----|
+| `node: command not found` / `'node' is not recognized` | Close the terminal and open a new one. Still not working? Repeat step 2. |
+| Windows: `npm.ps1 cannot be loaded because running scripts is disabled` | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, answer `Y`, then try again. |
+| `No such file or directory` / `Cannot find path` / `Could not read package.json` | You are in the wrong folder. Repeat the `cd` command in step 3. |
+| `Cannot find module` / `@prisma/client did not initialize yet` | Run `npm install` again. |
+| `The table ... does not exist` | The database is missing or old. Run `npm run db:init` (and `npm run db:seed`). |
+| `EADDRINUSE: address already in use` | The app is already running in another terminal window. Close it, or press `Ctrl + C` there. |
+| `'irm' is not recognized` | You are in CMD, not PowerShell. Open PowerShell (`Win + X`, then *Windows PowerShell*). |
+| `claude: command not found` / `'claude' is not recognized` | Close the terminal and open a new one. Still not working? Mac/Linux: run `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc` (use `~/.bashrc` on Linux) and open a new terminal. Windows: see the [troubleshooting guide](https://code.claude.com/docs/en/terminal-guide#windows-troubleshooting). |
+| `Claude Code on Windows requires either Git for Windows...` | Install Git for Windows (see step 3), then open a new PowerShell. |
+| Claude asks you to log in, or says `401` / `Invalid API key` | Check the key in `.claude/settings.local.json` (copied completely, inside the quotes). Logged in to a Claude account before? Type `/logout` and start `claude` again. |
+| `402` / "Insufficient credits" | The OpenRouter key has no credit left. Ask your mentor. |
+| Install error with `<!DOCTYPE html>` | Run the command again. On Mac you can use `brew install --cask claude-code` instead. |
+| The browser says "can't connect" | Make sure the terminal still shows `Running on http://localhost:8000`. |
+
+Still stuck? Copy the red error text and ask your mentor.

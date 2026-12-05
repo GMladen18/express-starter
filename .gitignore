@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Local settings and secrets (copied from .env.example by `npm install`)
+.env
+.env.*
+!.env.example
+
+# The database (created by `npm run db:init`)
+*.sqlite
+*.sqlite-journal
+*.db
+
+# Logs and OS files
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Claude Code local settings (contain your API key)
+.claude/settings.local.json

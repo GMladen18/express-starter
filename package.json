@@ -1,0 +1,35 @@
+{
+  "name": "express-template",
+  "version": "0.1.0",
+  "description": "A starter Express project for students",
+  "private": true,
+  "type": "commonjs",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "postinstall": "node scripts/setup.js && prisma generate",
+    "db:init": "prisma db push --force-reset",
+    "db:seed": "node src/seed.js",
+    "db:studio": "prisma studio",
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test",
+    "lint": "eslint --fix .",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "express": "^5.3.0",
+    "nunjucks": "^3.2.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.13.0",
+    "globals": "^17.13.0",
+    "prettier": "^3.9.10",
+    "prisma": "^6.19.3",
+    "supertest": "^7.3.1"
+  }
+}

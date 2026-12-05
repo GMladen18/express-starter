@@ -1,0 +1,104 @@
+# Express starter app
+
+A small Node.js + Express app built by a student team. Views are Nunjucks templates (Jinja-like), data goes through
+the Prisma ORM to SQLite by default, so the team can move to MongoDB later by changing only the schema provider and
+`DATABASE_URL`. The layout is MVC: `controllers/` (routes), `models/` (data), `views/` (HTML).
+The students are beginners: explain things in plain, non-technical words, in the language noted in `PROJECT.md`.
+
+## First thing in every session
+
+1. If `PROJECT.md` does not exist, the team has not defined its idea yet. Run the `new-project` skill (an interview in
+   Bulgarian or English) before anything else. Do not build anything until `PROJECT.md` exists.
+2. If `PROJECT.md` exists but `DESIGN.md` does not, suggest that the designer runs `new-design` (the look-and-feel
+   interview). It is a suggestion; do not block other work on it.
+3. Ask the student which role they have (if they have not said): **product owner**, **designer / frontend**, or
+   **backend developer**. Work mainly in that role's area (table below), and say so if a request needs another role's
+   files, because teammates may be editing them. Roles guide focus; they are not locks.
+
+@PROJECT.md
+@DESIGN.md
+
+## Roles
+
+| Role | Owns | Works in | Starts with |
+|------|------|----------|-------------|
+| Product owner | The idea, scope and build plan | `PROJECT.md` | `/new-project` |
+| Designer / frontend | How it looks and feels, browser JavaScript | `DESIGN.md`, `src/public/`, `src/views/` | `/new-design` |
+| Backend developer | Data, logic and tests | `src/controllers/`, `src/models/`, `prisma/schema.prisma`, `tests/` | the build plan in `PROJECT.md` |
+
+Shared contract between designer and backend: a controller passes plain data to a view (or returns JSON for
+JavaScript). The designer never touches the database; the backend developer never writes CSS. Agree on a new page or
+JSON route by naming it and the data it carries, then each builds their side.
+
+## AI access
+
+Claude Code runs through OpenRouter (`model` and `env` in `.claude/settings.json`). Each student's key is in
+`.claude/settings.local.json` (git-ignored): never read, print, copy or commit that file.
+
+## Commands
+
+- Install / refresh dependencies: `npm install` (also creates `.env` the first time and generates the Prisma client)
+- Create/reset the database from `prisma/schema.prisma`: `npm run db:init` (wipes all data; Prisma refuses when an AI
+  runs it, so ask the student to run it: `! npm run db:init`)
+- Fill the database with sample data: `npm run db:seed` (after `db:init`)
+- Run the app: `npm run dev` (http://localhost:8000, restarts on every change)
+- Look at the data in a browser: `npm run db:studio`
+- Run tests: `npm test`
+- Check/format code: `npm run lint` and `npm run format` (a hook already does this after every edit)
+- Add a server dependency: `npm install <package>` (ask first; keep it small). The browser side has no dependencies.
+
+## Layout
+
+- `src/server.js`: reads `.env` and starts the app. `src/app.js`: `createApp()`, wiring only. No routes or database code.
+- `src/controllers/`: routes (Express routers). Read the request, call models, render a view, redirect or return JSON.
+- `src/models/`: all database access through Prisma, one module per model.
+- `src/db.js`: the one shared Prisma client.
+- `prisma/schema.prisma`: the database shape (no data in it). The SQLite file `prisma/dev.sqlite` is created by `db:init`.
+- `src/seed.js`: sample data for `db:seed`; add a few realistic rows for every new model.
+- `src/views/`: HTML (Nunjucks), one subfolder per controller, all extend `base.njk`.
+- `src/public/css/style.css`: all CSS; colours and sizes are variables in `:root` (the design tokens from `DESIGN.md`).
+- `src/public/js/`: browser JavaScript, `main.js` everywhere, `<feature>.js` per page.
+- `tests/`: mirrors `src/`: `tests/controllers/`, `tests/models/`; `smoke.test.js` opens every page and fails on a crash.
+  `tests/helpers.js` gives each test file its own temporary database.
+
+Detailed per-folder rules are in `.claude/rules/` and load automatically when you touch those files.
+
+## Skills (what students type)
+
+| Command | What it does |
+|---------|--------------|
+| `/new-project` | Interview about the idea, writes `PROJECT.md` and the build plan |
+| `/new-design` | Interview about the look, writes `DESIGN.md` and sets the CSS tokens |
+| `/next` | Builds the next unchecked item of the build plan, verifies it, ticks it |
+| `/add-feature` | Short interview that adds new items to the build plan |
+| `/save` | Tests, commits and pushes the student's work |
+| `/sync` | Pulls teammates' work and makes the project run again |
+
+## Automatic checks (hooks in `.claude/settings.json`)
+
+- After every edit of a `.js`, `.css` or `.json` file, Prettier formats it and ESLint fixes it; leftover problems are
+  sent back to you to fix.
+- Before you finish, `node --test` runs; if tests fail you are sent back to fix them. Do not work around this.
+- If browser tools (Playwright) are available, use them to look at pages you build, at phone and desktop width.
+
+## Adding a feature (follow this order)
+
+1. Data: add or change a `model` in `prisma/schema.prisma`, then `npm run db:init` and `npm run db:seed` (tell the
+   student this wipes the data and ask them to run it).
+2. Model: functions in `src/models/<name>.js`.
+3. Controller: a router in `src/controllers/<name>.js`, registered in `src/controllers/index.js`.
+4. View: `src/views/<name>/<page>.njk` extending `base.njk`, styled with the existing tokens and classes.
+5. Browser JavaScript (only if the design needs interaction or animation): `src/public/js/<name>.js`, loaded from the view.
+6. Tests: `tests/models/<name>.test.js` and `tests/controllers/<name>.test.js`.
+7. Run `npm test`, then start the app and try it in the browser.
+
+## General rules
+
+- Keep it simple: small functions, CommonJS (`require`), plain JavaScript, no TypeScript, no frontend framework, no
+  bundler, no CSS framework unless asked.
+- All data access goes through Prisma in `src/models/`. No raw SQL and no SQLite-only features, so MongoDB stays an option.
+- Match the style of the existing code. `controllers/hello.js` and `models/messages.js` are the reference example.
+- Follow `DESIGN.md` for anything visual. If a request conflicts with it, ask before deviating.
+- Never commit `.env`, `*.sqlite` or `node_modules/`.
+- Finish a task only when the tests pass and the app starts.
+- Teammates work in parallel on `main`: keep changes small and tell the student to `/save` often and `/sync` before starting work.
