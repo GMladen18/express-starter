@@ -30,6 +30,10 @@ Shared contract between designer and backend: a controller passes plain data to 
 JavaScript). The designer never touches the database; the backend developer never writes CSS. Agree on a new page or
 JSON route by naming it and the data it carries, then each builds their side.
 
+## Design inspiration (Awwwards MCP)
+
+`.mcp.json` adds the community `awwwards-mcp` server (not made by Awwwards). It needs Node.js 22.13 or newer and no account or key. `/new-design` uses it to find award-winning sites as inspiration: ideas only, never copy their code, text, images or logos. If it is not available, design without it.
+
 ## AI access
 
 Claude Code runs through OpenRouter (`model` and `env` in `.claude/settings.json`). Each student's key is in
@@ -45,7 +49,7 @@ Claude Code runs through OpenRouter (`model` and `env` in `.claude/settings.json
 - Look at the data in a browser: `npm run db:studio`
 - Run tests: `npm test`
 - Check/format code: `npm run lint` and `npm run format` (a hook already does this after every edit)
-- Add a server dependency: `npm install <package>` (ask first; keep it small). The browser side has no dependencies.
+- Add a server dependency: `npm install <package>` (ask first; keep it small). Browser libraries are not npm packages: they load from pinned CDN URLs in views (see `.claude/rules/javascript.md`).
 
 ## Layout
 
@@ -57,7 +61,8 @@ Claude Code runs through OpenRouter (`model` and `env` in `.claude/settings.json
 - `src/seed.js`: sample data for `db:seed`; add a few realistic rows for every new model.
 - `src/views/`: HTML (Nunjucks), one subfolder per controller, all extend `base.njk`.
 - `src/public/css/style.css`: all CSS; colours and sizes are variables in `:root` (the design tokens from `DESIGN.md`).
-- `src/public/js/`: browser JavaScript, `main.js` everywhere, `<feature>.js` per page.
+- `src/public/js/`: browser JavaScript (libraries allowed), `main.js` everywhere, `<feature>.js` per page.
+- Design lab: `/design-lab` (not in production) shows design options side by side. Drafts live in `src/views/design_lab/<topic>/{a,b,c}.njk`, `src/public/css/lab/` and `src/public/js/lab/`, and are deleted once one is chosen.
 - `tests/`: mirrors `src/`: `tests/controllers/`, `tests/models/`; `smoke.test.js` opens every page and fails on a crash.
   `tests/helpers.js` gives each test file its own temporary database.
 
@@ -68,7 +73,7 @@ Detailed per-folder rules are in `.claude/rules/` and load automatically when yo
 | Command | What it does |
 |---------|--------------|
 | `/new-project` | Interview about the idea, writes `PROJECT.md` and the build plan |
-| `/new-design` | Interview about the look, writes `DESIGN.md` and sets the CSS tokens |
+| `/new-design` | Look-and-feel interview (whole app or one page/section), Awwwards inspiration, 3 options to compare in `/design-lab`, then applies the chosen one and writes `DESIGN.md` |
 | `/next` | Builds the next unchecked item of the build plan, verifies it, ticks it |
 | `/add-feature` | Short interview that adds new items to the build plan |
 | `/save` | Tests, commits and pushes the student's work |
@@ -94,8 +99,9 @@ Detailed per-folder rules are in `.claude/rules/` and load automatically when yo
 
 ## General rules
 
-- Keep it simple: small functions, CommonJS (`require`), plain JavaScript, no TypeScript, no frontend framework, no
-  bundler, no CSS framework unless asked.
+- Keep it simple: small functions, CommonJS (`require`), plain JavaScript, no TypeScript. Browser libraries (GSAP,
+  Swiper, Chart.js...) are fine when the design needs them, loaded from pinned CDN URLs; no SPA framework (React/Vue),
+  no bundler and no CSS utility framework (Tailwind/Bootstrap) unless asked.
 - All data access goes through Prisma in `src/models/`. No raw SQL and no SQLite-only features, so MongoDB stays an option.
 - Match the style of the existing code. `controllers/hello.js` and `models/messages.js` are the reference example.
 - Follow `DESIGN.md` for anything visual. If a request conflicts with it, ask before deviating.

@@ -24,3 +24,6 @@ Thumbs.db
 
 # Claude Code local settings (contain your API key)
 .claude/settings.local.json
+
+# Temporary design lab topics created by the tests
+src/views/design_lab/test-topic-*/
