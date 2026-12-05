@@ -1,0 +1,34 @@
+{% extends "base.njk" %}
+
+{% block title %}Design options: {{ topic }}{% endblock %}
+{% block body_class %}design-lab{% endblock %}
+
+{% block content %}
+<h1>Design options: {{ topic }}</h1>
+<p>
+    <a href="/design-lab">All design options</a>
+</p>
+
+<div class="lab-toolbar" role="group" aria-label="Screen size">
+    <button type="button" data-lab-size="phone" aria-pressed="true">Phone</button>
+    <button type="button" data-lab-size="desktop" aria-pressed="false">Computer</button>
+</div>
+
+<div class="lab-grid" data-lab-grid data-size="phone">
+    {% for variant in variants %}
+        <section class="lab-option">
+            <h2>Design {{ variant | upper }}</h2>
+            <div class="lab-frame" data-lab-frame>
+                <iframe src="/design-lab/{{ topic }}/{{ variant }}" title="Design {{ variant | upper }}" loading="lazy"></iframe>
+            </div>
+            <a href="/design-lab/{{ topic }}/{{ variant }}" target="_blank" rel="noopener">
+                Open design {{ variant | upper }} on its own
+            </a>
+        </section>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/js/design_lab.js" defer></script>
+{% endblock %}

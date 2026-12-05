@@ -1,0 +1,18 @@
+{% extends "base.njk" %}
+
+{% block title %}Design lab{% endblock %}
+{% block body_class %}design-lab{% endblock %}
+
+{% block content %}
+<h1>Design lab</h1>
+{% if topics.length %}
+    <p>Pick a page or section to compare its design options.</p>
+    <ul>
+        {% for topic in topics %}
+            <li><a href="/design-lab/{{ topic }}">{{ topic }}</a></li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No design options yet. Ask Claude with <code>/new-design</code> to make some.</p>
+{% endif %}
+{% endblock %}

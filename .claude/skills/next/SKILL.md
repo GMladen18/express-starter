@@ -15,7 +15,8 @@ You build exactly **one** item of the build plan, end to end, and prove that it 
 4. Build it by following "Adding a feature" in `CLAUDE.md`, in order, and obeying the rules in `.claude/rules/`:
    - schema change in `prisma/schema.prisma` then ask the student to type `! npm run db:init` (Prisma refuses when an AI runs it; it wipes their data, so say so first); then run `npm run db:seed` to refill sample data,
    - model, controller, template,
-   - JavaScript only if the design needs interaction or animation,
+   - JavaScript only if the design needs interaction or animation (libraries listed in `DESIGN.md` are allowed),
+   - for a page with no agreed look yet, build it in the current style and mention that `/new-design` can show 3 design options for it,
    - sample data for the new feature in `src/seed.js`,
    - tests in `tests/models/` and `tests/controllers/`.
    The first item of a new project replaces the demo "Hello, World" feature (`hello` controller, `messages` model, `Message` in `schema.prisma`, `hello/` views, their tests and seed data).
