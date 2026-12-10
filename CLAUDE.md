@@ -43,9 +43,11 @@ JSON route by naming it and the data it carries, then each builds their side.
 - Template improvements come in with `/sync` ("get the template updates", via an `upstream` remote) and then go
   through a pull request like any other change.
 
-## Design inspiration (Awwwards MCP)
+## Design inspiration and taste (Awwwards MCP + Taste Skill)
 
 `.mcp.json` adds the community `awwwards-mcp` server (not made by Awwwards). It needs Node.js 22.13 or newer and no account or key. `/new-design` uses it to find award-winning sites as inspiration: ideas only, never copy their code, text, images or logos. If it is not available, design without it.
+
+Taste rules: `.claude/skills/new-design/taste/` holds `taste.md` (the quality bar for colours, layout, words, pictures and movement), `palettes.md` and `fonts.md`, adapted from [Taste Skill](https://github.com/Leonxlnx/taste-skill) (MIT, in the repo: nothing to install). Follow `taste.md` for anything visual, together with `DESIGN.md`; if they conflict, `DESIGN.md` wins.
 
 ## AI access
 
@@ -74,7 +76,7 @@ Claude Code runs through OpenRouter (`model` and `env` in `.claude/settings.json
 - `src/seed.js`: sample data for `db:seed`; add a few realistic rows for every new model.
 - `src/views/`: HTML (Nunjucks), one subfolder per controller, all extend `base.njk`.
 - `src/public/css/style.css`: all CSS; colours and sizes are variables in `:root` (the design tokens from `DESIGN.md`).
-- `src/public/js/`: browser JavaScript (libraries allowed), `main.js` everywhere, `<feature>.js` per page.
+- `src/public/js/`: browser JavaScript (libraries allowed: Claude picks them from what the student wants, see `.claude/rules/libraries.md`), `main.js` everywhere, `<feature>.js` per page.
 - Design lab: `/design-lab` (not in production) shows design options side by side. Drafts live in `src/views/design_lab/<topic>/{a,b,c}.njk`, `src/public/css/lab/` and `src/public/js/lab/`, and are deleted once one is chosen.
 - `tests/`: mirrors `src/`: `tests/controllers/`, `tests/models/`; `smoke.test.js` opens every page and fails on a crash.
   `tests/helpers.js` gives each test file its own temporary database.
